@@ -23,6 +23,9 @@ e de jogos como *Emily is Away* e *Killer Frequency*.
 - **Celular (aluPhone):** em telas pequenas o aluOS vira um celular, com Mensagens, Banco Savana, Toques e ligação surpresa.
 - **Terminal**, **Painel de controle** (papel de parede e cor das janelas) e **Lixeira**.
 
+Temas, papéis de parede, animações, modo celular e o resto da parte visual estão explicados em
+[FUNCIONALIDADES-VISUAIS.md](FUNCIONALIDADES-VISUAIS.md).
+
 Feito só com HTML, CSS e JavaScript, sem build. O quarto 360° usa three.js r128 (em `js/vendor`, licença MIT).
 
 ## Editar o conteúdo
