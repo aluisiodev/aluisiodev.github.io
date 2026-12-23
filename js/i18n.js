@@ -34,8 +34,6 @@ At Intervalor, I maintained and evolved .NET applications running in production 
 - Supported releases of containerized services on Docker and Kubernetes, and took part in code reviews
 
 ## Projects
-Deskmate – open-source AI agent for IT service desks. ASP.NET Core, PostgreSQL, EF Core and React, with a custom agent loop, adapters for LLM providers (Gemini, Groq, Ollama) and service desks, unit-tested business rules and CI with GitHub Actions.
-
 Low-cost wearable fall detection system for older adults (undergraduate thesis) – IoT belt with ESP32, BLE and MQTT. A Random Forest model detected 98.8% of falls with 95.3% specificity and sends real-time alerts.
 
 ## Education
@@ -96,15 +94,6 @@ Stack: C# · .NET · ASP.NET Core · REST APIs · PostgreSQL · Redis · EF Core
       destaques: ["Data-driven menu: each product defines its own questions", "Quantity, single choice, multiple choice and free text fields", "wa.me link built from the modal's choices", "Tests with Vitest and Playwright"],
       aprendizados: ["Listening to the client and cutting what she didn't need (cart, login, payment)", "Making content editable by a non-programmer: contact and menu in two files", "Shipping and maintaining a site someone uses for work"],
       legendas: ["Home page", "Menu with category filter", "Building a cake order", "On a phone"],
-    },
-    deskmate: {
-      tipo: "Personal project · in progress", contexto: "My idea, design and code, from scratch. Open source (MIT). The images are design mockups of v0.1, not the running app.",
-      resumo: "Open-source AI agent that plugs into any service desk: it helps the end user and the analyst.",
-      problema: "Many IT tickets are repeated questions (\"what's the status of my ticket?\", \"the VPN won't connect\"). Employees wait and analysts spend time on what a lookup would solve. Deskmate automates that for any company: self-hosted, free to run and pluggable into the service desk it already uses (GLPI, Jira, Zammad or an in-house system).",
-      descricao: "A self-hostable, open-source (MIT) AI agent for IT service desks. The employee describes the problem in a chat; the agent sets the priority, looks for similar tickets and opens or follows up on the ticket. The analyst sees everything in a dashboard. The agent isn't tied to one system: it talks to an ITicketSystem interface, and each service desk gets an adapter. Work in progress, with the domain written first and covered by tests.",
-      destaques: ["ASP.NET Core (.NET 10) back end rewritten from scratch, with domain rules tested in xUnit", "One adapter per service desk behind the ITicketSystem interface; GLPI comes first", "Swappable AI providers (Gemini, Groq and Ollama) behind IChatModel, plus a basic mode without AI", "Its own agent loop instead of a framework, so there is no hidden behavior"],
-      aprendizados: ["Designing for contributors: CI, Conventional Commits and community files from day one", "Dependency inversion in practice: swap Gemini for Ollama or GLPI for Jira without touching the agent", "Planning a small v0.1 and saying no (YAGNI) to queues, Redis and microservices"],
-      legendas: ["Mockup: employee chat", "Mockup: analyst console", "Mockup: sign in"],
     },
     servicedesk: {
       tipo: "Personal project", contexto: "Open source (MIT). The company and the tickets are fictional. The screenshots show basic mode, which works without an AI key.",

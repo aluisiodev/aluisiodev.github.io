@@ -62,8 +62,6 @@ Na Intervalor, mantive e evoluí aplicações .NET em produção para vários cl
 - Apoiei releases de serviços em containers com Docker e Kubernetes e participei de code reviews
 
 ## Projetos
-Deskmate – agente de IA open source para service desks de TI. ASP.NET Core, PostgreSQL, EF Core e React, com um agent loop próprio, adaptadores para provedores de LLM (Gemini, Groq, Ollama) e para service desks, regras de negócio com testes unitários e CI com GitHub Actions.
-
 Sistema vestível de baixo custo para detecção de quedas em idosos (TCC) – cinto IoT com ESP32, BLE e MQTT. Um modelo Random Forest detectou 98,8% das quedas com 95,3% de especificidade e envia alertas em tempo real.
 
 ## Formação
@@ -189,37 +187,6 @@ window.PROJETOS = [
     stack: ["React", "Vite", "TypeScript", "Tailwind", "shadcn/ui", "Vitest", "Playwright", "Vercel"],
     repo: "https://github.com/aluisiodev/doce-e-afeto",
     demo: "https://doce-e-afeto.vercel.app/",
-  },
-  {
-    id: "deskmate",
-    nome: "Deskmate",
-    curto: "Deskmate",
-    cor: ["#C9349B", "#3B146B"],
-    sigla: "Dm",
-    contexto: { tipo: "Projeto pessoal · em construção", texto: "Ideia, design e código meus, do zero. Open source (MIT). As imagens são mockups do design da v0.1, não o app rodando." },
-    resumo: "Agent de IA open-source que se pluga em qualquer service desk: atende o usuário e ajuda o analista.",
-    problema: "Boa parte dos chamados de TI são perguntas repetidas (\"qual o status do meu chamado?\", \"a VPN não conecta\"). O funcionário espera e o analista perde tempo com o que uma consulta resolveria. O Deskmate automatiza isso para qualquer empresa: auto-hospedado, sem custo para rodar e plugável no service desk que ela já usa (GLPI, Jira, Zammad ou um sistema próprio).",
-    descricao:
-      "Um agent de IA auto-hospedável e de código aberto (MIT) para service desks de TI. O funcionário descreve o problema num chat; o agent classifica a prioridade, procura chamados parecidos e abre ou acompanha o chamado. O analista vê tudo num painel. O agent não depende de um sistema específico: conversa com uma interface ITicketSystem, e cada service desk ganha um adaptador. Em construção, com o domínio escrito primeiro e coberto por testes.",
-    destaques: [
-      "Back-end em ASP.NET Core (.NET 10) reescrito do zero, com regras de domínio testadas em xUnit",
-      "Adaptadores por service desk atrás da interface ITicketSystem; o primeiro é o GLPI",
-      "Provedores de IA trocáveis (Gemini, Groq e Ollama) atrás de IChatModel, mais um modo básico sem IA",
-      "Loop do agent próprio, em vez de framework, para não ter comportamento escondido",
-    ],
-    aprendizados: [
-      "Desenhar para quem vai contribuir: CI, Conventional Commits e arquivos de comunidade desde o início",
-      "Inversão de dependência na prática: trocar Gemini por Ollama ou GLPI por Jira sem tocar no agent",
-      "Planejar uma v0.1 pequena e dizer não (YAGNI) para filas, Redis e microsserviços",
-    ],
-    imagens: [
-      { src: "img/projetos/deskmate-chat.webp", legenda: "Mockup: chat do funcionário", mockup: true },
-      { src: "img/projetos/deskmate-console.webp", legenda: "Mockup: console do analista", mockup: true },
-      { src: "img/projetos/deskmate-login.webp", legenda: "Mockup: login", mockup: true },
-    ],
-    stack: ["C#", ".NET 10", "ASP.NET Core", "xUnit", "React", "TypeScript", "Vite", "PostgreSQL", "EF Core", "Docker"],
-    repo: "https://github.com/aluisiodev/Deskmate",
-    demo: "",
   },
   {
     id: "servicedesk",

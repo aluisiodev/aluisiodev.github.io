@@ -5,7 +5,7 @@ and games like *Emily is Away* and *Killer Frequency*.
 
 **[Open aluOS](https://aluisiodev.github.io/)**
 
-![aluOS with the Deskmate project window open](docs/aluos.webp)
+![aluOS with the Service-desk assist project window open](docs/aluos.webp)
 
 ## What's on the desktop
 
