@@ -178,6 +178,7 @@
     const atualizarEnviar = () => { send.disabled = !real.value.trim() || !!digitando; };
     real.addEventListener("input", atualizarEnviar);
     function mostrarOps(ops) {
+      opsEl.classList.toggle("muitas", ops.length > 6); // lista longa em duas colunas, para não esconder a conversa
       opsEl.innerHTML = ops.map(([txt], i) => `<button class="op" data-i="${i}"><b>${i + 1}</b> ${esc(txt)}</button>`).join("");
       opsEl.querySelectorAll(".op").forEach((b) => (b.onclick = () => escolher(ops[+b.dataset.i])));
       log.scrollTop = log.scrollHeight;

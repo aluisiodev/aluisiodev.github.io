@@ -34,8 +34,6 @@ At Intervalor, I maintained and evolved .NET applications running in production 
 - Supported releases of containerized services on Docker and Kubernetes, and took part in code reviews
 
 ## Projects
-Deskmate – open-source AI agent for IT service desks. ASP.NET Core, PostgreSQL, EF Core and React, with a custom agent loop, adapters for LLM providers (Gemini, Groq, Ollama) and service desks, unit-tested business rules and CI with GitHub Actions.
-
 Low-cost wearable fall detection system for older adults (undergraduate thesis) – IoT belt with ESP32, BLE and MQTT. A Random Forest model detected 98.8% of falls with 95.3% specificity and sends real-time alerts.
 
 ## Education
@@ -97,14 +95,33 @@ Stack: C# · .NET · ASP.NET Core · REST APIs · PostgreSQL · Redis · EF Core
       aprendizados: ["Listening to the client and cutting what she didn't need (cart, login, payment)", "Making content editable by a non-programmer: contact and menu in two files", "Shipping and maintaining a site someone uses for work"],
       legendas: ["Home page", "Menu with category filter", "Building a cake order", "On a phone"],
     },
-    deskmate: {
-      tipo: "Personal project · in progress", contexto: "My idea, design and code, from scratch. Open source (MIT). The images are design mockups of v0.1, not the running app.",
-      resumo: "Open-source AI agent that plugs into any service desk: it helps the end user and the analyst.",
-      problema: "Many IT tickets are repeated questions (\"what's the status of my ticket?\", \"the VPN won't connect\"). Employees wait and analysts spend time on what a lookup would solve. Deskmate automates that for any company: self-hosted, free to run and pluggable into the service desk it already uses (GLPI, Jira, Zammad or an in-house system).",
-      descricao: "A self-hostable, open-source (MIT) AI agent for IT service desks. The employee describes the problem in a chat; the agent sets the priority, looks for similar tickets and opens or follows up on the ticket. The analyst sees everything in a dashboard. The agent isn't tied to one system: it talks to an ITicketSystem interface, and each service desk gets an adapter. Work in progress, with the domain written first and covered by tests.",
-      destaques: ["ASP.NET Core (.NET 10) back end rewritten from scratch, with domain rules tested in xUnit", "One adapter per service desk behind the ITicketSystem interface; GLPI comes first", "Swappable AI providers (Gemini, Groq and Ollama) behind IChatModel, plus a basic mode without AI", "Its own agent loop instead of a framework, so there is no hidden behavior"],
-      aprendizados: ["Designing for contributors: CI, Conventional Commits and community files from day one", "Dependency inversion in practice: swap Gemini for Ollama or GLPI for Jira without touching the agent", "Planning a small v0.1 and saying no (YAGNI) to queues, Redis and microservices"],
-      legendas: ["Mockup: employee chat", "Mockup: analyst console", "Mockup: sign in"],
+    servicedesk: {
+      tipo: "Personal project", contexto: "Open source (MIT). The company and the tickets are fictional. The screenshots show basic mode, which works without an AI key.",
+      resumo: "An AI agent for IT support: it checks tickets, prepares new ones and calls an analyst when needed.",
+      problema: "Letting an AI change tickets directly is risky: it can open duplicates, get a deadline wrong or show someone else's ticket. Here the model understands the conversation, but tested code decides priority, deadlines, privacy and duplicates.",
+      descricao: "The employee describes the problem in a chat, and the agent checks their tickets, searches the help center and prepares drafts. No ticket is opened in the chat until the person confirms. If the case is critical or the agent isn't confident, the conversation goes to an analyst; if a ticket is overdue, the agent offers that option. The analyst follows everything in a console, with the reason behind each decision. If Gemini fails, Groq takes over; if both are down, a rule-based basic mode keeps answering. Tickets can also be opened through a Google form.",
+      destaques: ["Every reply has a \"why?\" that shows what the agent understood, what it did and its confidence", "The agent prepares a draft and the ticket is only opened after confirmation, with no duplicates from double clicks or retries", "A company's own ticket system can be plugged in through an HTTP API, with shared tests every connector must pass", "Google Forms with the ticket system failing on purpose: 100 out of 100 tickets opened and no duplicates (local test)"],
+      aprendizados: ["Separating the AI's job (understanding the conversation) from the code's job (deciding the rules)", "Idempotency in practice: retrying a request after an outage without opening the ticket twice", "Evaluating an agent's decisions with scored cases, on top of regular tests"],
+      legendas: ["Employee chat: an overdue ticket, with the option to call an analyst", "The \"why?\" panel, with the decision record", "Analyst console, with the handoff summary"],
+    },
+    pocketnpc: {
+      tipo: "Personal project", contexto: "It started in the same game as Lume and became an open-source (MIT) package for Unity: the code, the model and the training phrases are free to use.",
+      resumo: "A Unity package with an already trained AI for game characters: small, offline and not generative.",
+      problema: "Players want to type anything to a character, but a generative model needs a server or a strong machine and can make lines up. Pocket NPC only finds out what the message is about: the answer is always a line the game's author wrote.",
+      descricao: "The player types anything, the model recognizes the topic and the character answers with a line written by the game's author. It ships with 100 topics in English and Portuguese, slang and typos included. To teach it a new topic, you write about 30 phrases and train in seconds, inside Unity. The model is a logistic regression over words, word pairs and pieces of words, in a 7 MB file read by plain C#.",
+      destaques: ["Works offline, with no server, no key and no graphics card", "Trained from scratch on 21,000 phrases written for it", "Messages the character didn't understand go to a list, and one click teaches them", "Out of 102 possible topics, it finds the right one in 63% (English) and 64% (Portuguese) of the messages from 40 invented players, none used in training"],
+      aprendizados: ["A small, classic model is enough when the task is understanding, not writing", "Measuring on messages outside the training set and publishing what the model gets wrong too", "Packaging for other people: a ready sample, tested versions and tests that run without Unity"],
+      legendas: ["Illustration with real answers from the Innkeeper sample: the topic the model read and its chance"],
+      stack: ["C#", "Unity", "Logistic regression", "NLP", ".NET 8", "GitHub Actions"],
+    },
+    lume: {
+      tipo: "Personal project", contexto: "Open playtest of Lume, the AI in a psychological horror game I'm making in Unity. The code is MIT; her lines, face and character are reserved.",
+      resumo: "A page to chat with Lume, the AI from my game, and find out what she doesn't understand yet.",
+      problema: "Whoever writes the training phrases can't guess how other people type. Before putting Lume in the game, I needed real people talking to her and saying when an answer made no sense.",
+      descricao: "People chat with Lume in Portuguese or English and mark whether each answer made sense. A custom model, trained from scratch, finds the topic of the message in about a millisecond, and Lume answers with hand-written lines, with no LLM. E-mails and long numbers are erased before anything is saved, and a message can only be published if the person agreed.",
+      destaques: ["Its own language model, in a single Python or C# file, free to use in other games and bots", "Lume remembers the conversation, changes expression and asks when she isn't sure", "No sign-up: names and network addresses are not stored", "If someone seems to be in crisis, she drops the character and shows where to find help"],
+      aprendizados: ["Collecting conversations with consent and storing as little as possible", "Writing the server with little more than Python's standard library, with per-visitor rate limiting", "Using the answers that made no sense to teach the model again"],
+      legendas: ["Conversation in Portuguese", "The same page in English", "On a phone"],
     },
     pedidos: {
       tipo: "Team assignment (APS)", contexto: "Assignment for the Distributed Systems Development course (Computer Science, 8th semester).",
@@ -132,6 +149,7 @@ Stack: C# · .NET · ASP.NET Core · REST APIs · PostgreSQL · Redis · EF Core
     if (p.contexto) p.contexto = { tipo: t.tipo, texto: t.contexto };
     (p.imagens || []).forEach((im, i) => { if (t.legendas[i]) im.legenda = t.legendas[i]; });
     if (t.equipe) p.equipe = t.equipe;
+    if (t.stack) p.stack = t.stack;
   });
 
   // ---------- interface ----------

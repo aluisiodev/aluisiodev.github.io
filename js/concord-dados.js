@@ -128,12 +128,11 @@ Sobre as perguntas para o celular:
       "emails, LigadIn and yakurt now talk about the Savanna Museum."],
     ["2026-11-23T13:53:36Z", `* Geral: A Zizi está muito "burra" no jogo da velha, precisa estar mais inteligente.
 * Celular: Alguns jogos não funcionam, como é o caso do jogo da batalha de ritmo. O jogo da cobrinha também está dificil de usar […]
-* Tambem quero que já coloque o "Deskmate", que é como eu irei chamar este próximo projeto.
 * Também não é possível usar a localização no site "Clima"
 * Os toques também não estão funcionando no meu celular. […] Adicione também a música que você fez na dificuldade dificil da batalha de ritmo.`,
-      "A smarter Zizi, phone fixes and the Deskmate project.",
-      "Zizi com minimax, jogos funcionando no celular, o projeto Deskmate e o Recife de Coral como toque.",
-      "Zizi with minimax, games working on the phone, the Deskmate project and Coral Reef as a ringtone."],
+      "A smarter Zizi and phone fixes.",
+      "Zizi com minimax, jogos funcionando no celular e o Recife de Coral como toque.",
+      "Zizi with minimax, games working on the phone and Coral Reef as a ringtone."],
     ["2026-11-26T03:16:02Z", `Eu na verdade gostaria de adicionar como este portfolio foi feito nos servidores/conversas do concord. Neste caso, como eu fiz para utilizar a IA neste projeto, você pode mostrar meus prompts, dizer qual modelo de IA eu usei e especificar que foi totalmente vibecodado, apenas com minhas ideias.
 Os bots usarão também das APIs do GROQ e Gemini né?
 Gostei do canal de voz fake`,
@@ -154,7 +153,7 @@ Gostei do canal de voz fake`,
     ["16/11 20:14", "PR #2: DogHub mostra as estatísticas mesmo sem o worker", "PR #2: DogHub shows stats even without the worker"],
     ["16/11 21:41", "PR #3: Batalha de Ritmo com dificuldades, C# de verdade e chat mais estável", "PR #3: Rhythm Battle difficulties, real C# and a steadier chat"],
     ["16/11 21:49", "PR #4: o worker tenta primeiro os modelos gemini-*-latest", "PR #4: the worker tries the gemini-*-latest models first"],
-    ["23/11 11:28", "PR #5: celular, Zizi mais esperta, Deskmate e plantão no museu", "PR #5: phone fixes, a smarter Zizi, Deskmate and the museum night shift"],
+    ["23/11 11:28", "PR #5: celular, Zizi mais esperta e plantão no museu", "PR #5: phone fixes, a smarter Zizi and the museum night shift"],
     ["23/11 12:13", "PR #7: persona do chat com a Kezia e a Zizi", "PR #7: chat persona with Kezia and Zizi"],
     ["26/11", "PR #8: o Concord", "PR #8: Concord"],
   ],

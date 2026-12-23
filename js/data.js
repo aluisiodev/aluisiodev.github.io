@@ -62,8 +62,6 @@ Na Intervalor, mantive e evoluí aplicações .NET em produção para vários cl
 - Apoiei releases de serviços em containers com Docker e Kubernetes e participei de code reviews
 
 ## Projetos
-Deskmate – agente de IA open source para service desks de TI. ASP.NET Core, PostgreSQL, EF Core e React, com um agent loop próprio, adaptadores para provedores de LLM (Gemini, Groq, Ollama) e para service desks, regras de negócio com testes unitários e CI com GitHub Actions.
-
 Sistema vestível de baixo custo para detecção de quedas em idosos (TCC) – cinto IoT com ESP32, BLE e MQTT. Um modelo Random Forest detectou 98,8% das quedas com 95,3% de especificidade e envia alertas em tempo real.
 
 ## Formação
@@ -191,35 +189,95 @@ window.PROJETOS = [
     demo: "https://doce-e-afeto.vercel.app/",
   },
   {
-    id: "deskmate",
-    nome: "Deskmate",
-    curto: "Deskmate",
-    cor: ["#C9349B", "#3B146B"],
-    sigla: "Dm",
-    contexto: { tipo: "Projeto pessoal · em construção", texto: "Ideia, design e código meus, do zero. Open source (MIT). As imagens são mockups do design da v0.1, não o app rodando." },
-    resumo: "Agent de IA open-source que se pluga em qualquer service desk: atende o usuário e ajuda o analista.",
-    problema: "Boa parte dos chamados de TI são perguntas repetidas (\"qual o status do meu chamado?\", \"a VPN não conecta\"). O funcionário espera e o analista perde tempo com o que uma consulta resolveria. O Deskmate automatiza isso para qualquer empresa: auto-hospedado, sem custo para rodar e plugável no service desk que ela já usa (GLPI, Jira, Zammad ou um sistema próprio).",
+    id: "servicedesk",
+    nome: "Service-desk assist",
+    curto: "Service-desk assist",
+    cor: ["#0B6BD6", "#0F2A4A"],
+    sigla: "Sd",
+    contexto: { tipo: "Projeto pessoal", texto: "Open source (MIT). A empresa e os chamados são fictícios. As telas mostram o modo básico, que funciona sem chave de IA." },
+    resumo: "Agent de IA para o suporte de TI: consulta chamados, prepara novos e chama um analista quando precisa.",
+    problema: "Deixar uma IA mexer direto em chamados é arriscado: ela pode abrir duplicados, errar o prazo ou mostrar o chamado de outra pessoa. Aqui o modelo entende a conversa, mas quem decide prioridade, prazo, privacidade e duplicidade é código testado.",
     descricao:
-      "Um agent de IA auto-hospedável e de código aberto (MIT) para service desks de TI. O funcionário descreve o problema num chat; o agent classifica a prioridade, procura chamados parecidos e abre ou acompanha o chamado. O analista vê tudo num painel. O agent não depende de um sistema específico: conversa com uma interface ITicketSystem, e cada service desk ganha um adaptador. Em construção, com o domínio escrito primeiro e coberto por testes.",
+      "O funcionário descreve o problema num chat e o agent consulta os chamados dele, busca na central de ajuda e prepara rascunhos. Nenhum chamado é aberto no chat sem a pessoa confirmar. Se o caso é crítico ou o agent não tem confiança, a conversa vai para um analista; se o chamado está atrasado, o agent oferece essa opção. O analista acompanha tudo num console, com o motivo de cada decisão. Se o Gemini falha, a Groq assume; se as duas caem, um modo básico por regras continua respondendo. Também dá para abrir chamado por um formulário do Google.",
     destaques: [
-      "Back-end em ASP.NET Core (.NET 10) reescrito do zero, com regras de domínio testadas em xUnit",
-      "Adaptadores por service desk atrás da interface ITicketSystem; o primeiro é o GLPI",
-      "Provedores de IA trocáveis (Gemini, Groq e Ollama) atrás de IChatModel, mais um modo básico sem IA",
-      "Loop do agent próprio, em vez de framework, para não ter comportamento escondido",
+      "Cada resposta tem um \"why?\" que mostra o que o agent entendeu, o que fez e a confiança",
+      "O agent prepara o rascunho e o chamado só é aberto depois da confirmação, sem duplicar em clique duplo ou nova tentativa",
+      "Dá para ligar o sistema de chamados da empresa por uma API HTTP, com testes que todo conector precisa passar",
+      "Google Forms com o sistema falhando de propósito: 100 de 100 chamados abertos e nenhum duplicado (teste local)",
     ],
     aprendizados: [
-      "Desenhar para quem vai contribuir: CI, Conventional Commits e arquivos de comunidade desde o início",
-      "Inversão de dependência na prática: trocar Gemini por Ollama ou GLPI por Jira sem tocar no agent",
-      "Planejar uma v0.1 pequena e dizer não (YAGNI) para filas, Redis e microsserviços",
+      "Separar o que é da IA (entender a conversa) do que é do código (decidir as regras)",
+      "Idempotência na prática: repetir um pedido depois de uma queda sem abrir o chamado duas vezes",
+      "Avaliar as decisões de um agent com casos e nota, além dos testes comuns",
     ],
     imagens: [
-      { src: "img/projetos/deskmate-chat.webp", legenda: "Mockup: chat do funcionário", mockup: true },
-      { src: "img/projetos/deskmate-console.webp", legenda: "Mockup: console do analista", mockup: true },
-      { src: "img/projetos/deskmate-login.webp", legenda: "Mockup: login", mockup: true },
+      { src: "img/projetos/sda-chat.webp", legenda: "Chat do funcionário: chamado atrasado, com a opção de chamar um analista" },
+      { src: "img/projetos/sda-porque.webp", legenda: "O \"why?\" aberto, com o registro da decisão" },
+      { src: "img/projetos/sda-console.webp", legenda: "Console do analista, com o resumo da transferência" },
     ],
-    stack: ["C#", ".NET 10", "ASP.NET Core", "xUnit", "React", "TypeScript", "Vite", "PostgreSQL", "EF Core", "Docker"],
-    repo: "https://github.com/aluisiodev/Deskmate",
+    stack: ["TypeScript", "Next.js 16", "Mastra", "Hono", "SQLite / Turso", "Gemini", "Groq", "Google Apps Script", "Vitest", "Playwright"],
+    repo: "https://github.com/aluisiodev/service-desk-assist",
     demo: "",
+  },
+  {
+    id: "pocketnpc",
+    nome: "Pocket NPC",
+    curto: "Pocket NPC",
+    cor: ["#B45309", "#3B2416"],
+    sigla: "Pn",
+    contexto: { tipo: "Projeto pessoal", texto: "Nasceu no mesmo jogo da Lume e virou um pacote open source (MIT) para Unity: o código, o modelo e as frases de treino são livres." },
+    resumo: "Pacote para Unity com uma IA já treinada para personagens de jogos: pequena, offline e não generativa.",
+    problema: "O jogador quer escrever qualquer coisa para um personagem, mas um modelo generativo pede servidor ou uma máquina forte e pode inventar falas. O Pocket NPC só descobre o assunto da mensagem: a resposta é sempre uma fala que o autor do jogo escreveu.",
+    descricao:
+      "O jogador digita o que quiser, o modelo reconhece o assunto e o personagem responde com uma fala escrita pelo autor do jogo. Já vem com 100 assuntos em inglês e português, com gírias e erros de digitação. Para ensinar um assunto novo, você escreve umas 30 frases e treina em segundos, dentro da Unity. O modelo é uma regressão logística sobre palavras, pares e pedaços de palavras, num arquivo de 7 MB lido por C# puro.",
+    destaques: [
+      "Funciona offline, sem servidor, sem chave e sem placa de vídeo",
+      "Treinado do zero com 21 mil frases escritas para ele",
+      "As mensagens que o personagem não entendeu vão para uma lista, e um clique ensina",
+      "Entre 102 assuntos possíveis, acerta 63% (inglês) e 64% (português) das mensagens de 40 jogadores inventados, fora do treino",
+    ],
+    aprendizados: [
+      "Um modelo clássico e pequeno resolve quando a tarefa é entender, e não escrever",
+      "Medir com mensagens fora do treino e publicar também o que o modelo erra",
+      "Empacotar para outras pessoas usarem: exemplo pronto, versões testadas e testes que rodam sem a Unity",
+    ],
+    imagens: [
+      { src: "img/projetos/pocket-conversa.webp", legenda: "Ilustração com respostas reais do exemplo Innkeeper: o assunto que o modelo leu e a chance" },
+    ],
+    stack: ["C#", "Unity", "Regressão logística", "NLP", ".NET 8", "GitHub Actions"],
+    repo: "https://github.com/aluisiodev/pocket-npc",
+    demo: "",
+  },
+  {
+    id: "lume",
+    nome: "Lume · playtest",
+    curto: "Lume playtest",
+    cor: ["#2B4C9B", "#0B1026"],
+    sigla: "Lu",
+    contexto: { tipo: "Projeto pessoal", texto: "Teste aberto da Lume, a IA de um jogo de terror psicológico que estou fazendo na Unity. O código é MIT; as falas, o rosto e a personagem são reservados." },
+    resumo: "Página para conversar com a Lume, a IA do meu jogo, e descobrir o que ela ainda não entende.",
+    problema: "Quem escreve as frases de treino não adivinha como as outras pessoas digitam. Antes de colocar a Lume no jogo, eu precisava de gente de verdade conversando com ela e dizendo quando a resposta não fez sentido.",
+    descricao:
+      "A pessoa conversa com a Lume em português ou inglês e marca se cada resposta fez sentido. Um modelo próprio, treinado do zero, descobre o assunto da mensagem em cerca de um milissegundo, e a Lume responde com falas escritas à mão, sem LLM. E-mails e números longos são apagados antes de salvar, e uma mensagem só pode ser publicada se a pessoa autorizar.",
+    destaques: [
+      "Modelo de linguagem próprio, em um arquivo Python ou C#, livre para usar em outros jogos e bots",
+      "A Lume lembra da conversa, muda de expressão e pergunta quando não tem certeza",
+      "Sem cadastro: nome e endereço de rede não são guardados",
+      "Se alguém parece estar em crise, ela sai do personagem e mostra onde encontrar ajuda",
+    ],
+    aprendizados: [
+      "Coletar conversas com consentimento e guardar o mínimo possível",
+      "Escrever o servidor com pouco mais que a biblioteca padrão do Python, com limite de pedidos por visitante",
+      "Usar as respostas que não fizeram sentido para ensinar o modelo de novo",
+    ],
+    imagens: [
+      { src: "img/projetos/lume-pt.webp", legenda: "Conversa em português" },
+      { src: "img/projetos/lume-en.webp", legenda: "A mesma página em inglês" },
+      { src: "img/projetos/lume-mobile.webp", legenda: "No celular", celular: true },
+    ],
+    stack: ["Python", "scikit-learn", "PostgreSQL", "JavaScript", "Render"],
+    repo: "https://github.com/aluisiodev/lume-playtest",
+    demo: "https://lume-playtest-l8ik.onrender.com/",
   },
   {
     id: "pedidos",
