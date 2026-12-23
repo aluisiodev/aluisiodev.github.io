@@ -7,7 +7,7 @@
   // ---------- apps (janelas) ----------
   const APPS = {
     "pasta:sobre":    { titulo: "Sobre mim",   icone: "pasta:sobre",    w: 560, h: 380 },
-    "pasta:projetos": { titulo: "Projetos",    icone: "pasta:projetos", w: 620, h: 400 },
+    "pasta:projetos": { titulo: "Projetos",    icone: "pasta:projetos", w: 620, h: 460 },
     "pasta:contatos": { titulo: "Contatos",    icone: "pasta:contatos", w: 560, h: 360 },
     "pasta:skills":   { titulo: "Skills",      icone: "pasta:skills",   w: 600, h: 380 },
     notas:    { titulo: "sobre_mim.txt - Bloco de notas", curto: "sobre_mim.txt", icone: "notas", w: 560, h: 440 },

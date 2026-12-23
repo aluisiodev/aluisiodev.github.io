@@ -106,6 +106,34 @@ Stack: C# · .NET · ASP.NET Core · REST APIs · PostgreSQL · Redis · EF Core
       aprendizados: ["Designing for contributors: CI, Conventional Commits and community files from day one", "Dependency inversion in practice: swap Gemini for Ollama or GLPI for Jira without touching the agent", "Planning a small v0.1 and saying no (YAGNI) to queues, Redis and microservices"],
       legendas: ["Mockup: employee chat", "Mockup: analyst console", "Mockup: sign in"],
     },
+    servicedesk: {
+      tipo: "Personal project", contexto: "Open source (MIT). The company and the tickets are fictional. The screenshots show basic mode, which works without an AI key.",
+      resumo: "An AI agent for IT support: it checks tickets, prepares new ones and calls an analyst when needed.",
+      problema: "Letting an AI change tickets directly is risky: it can open duplicates, get a deadline wrong or show someone else's ticket. Here the model understands the conversation, but tested code decides priority, deadlines, privacy and duplicates.",
+      descricao: "The employee describes the problem in a chat, and the agent checks their tickets, searches the help center and prepares drafts. No ticket is opened in the chat until the person confirms. If the case is critical or the agent isn't confident, the conversation goes to an analyst; if a ticket is overdue, the agent offers that option. The analyst follows everything in a console, with the reason behind each decision. If Gemini fails, Groq takes over; if both are down, a rule-based basic mode keeps answering. Tickets can also be opened through a Google form.",
+      destaques: ["Every reply has a \"why?\" that shows what the agent understood, what it did and its confidence", "The agent prepares a draft and the ticket is only opened after confirmation, with no duplicates from double clicks or retries", "A company's own ticket system can be plugged in through an HTTP API, with shared tests every connector must pass", "Google Forms with the ticket system failing on purpose: 100 out of 100 tickets opened and no duplicates (local test)"],
+      aprendizados: ["Separating the AI's job (understanding the conversation) from the code's job (deciding the rules)", "Idempotency in practice: retrying a request after an outage without opening the ticket twice", "Evaluating an agent's decisions with scored cases, on top of regular tests"],
+      legendas: ["Employee chat: an overdue ticket, with the option to call an analyst", "The \"why?\" panel, with the decision record", "Analyst console, with the handoff summary"],
+    },
+    pocketnpc: {
+      tipo: "Personal project", contexto: "It started in the same game as Lume and became an open-source (MIT) package for Unity: the code, the model and the training phrases are free to use.",
+      resumo: "A Unity package with an already trained AI for game characters: small, offline and not generative.",
+      problema: "Players want to type anything to a character, but a generative model needs a server or a strong machine and can make lines up. Pocket NPC only finds out what the message is about: the answer is always a line the game's author wrote.",
+      descricao: "The player types anything, the model recognizes the topic and the character answers with a line written by the game's author. It ships with 100 topics in English and Portuguese, slang and typos included. To teach it a new topic, you write about 30 phrases and train in seconds, inside Unity. The model is a logistic regression over words, word pairs and pieces of words, in a 7 MB file read by plain C#.",
+      destaques: ["Works offline, with no server, no key and no graphics card", "Trained from scratch on 21,000 phrases written for it", "Messages the character didn't understand go to a list, and one click teaches them", "Out of 102 possible topics, it finds the right one in 63% (English) and 64% (Portuguese) of the messages from 40 invented players, none used in training"],
+      aprendizados: ["A small, classic model is enough when the task is understanding, not writing", "Measuring on messages outside the training set and publishing what the model gets wrong too", "Packaging for other people: a ready sample, tested versions and tests that run without Unity"],
+      legendas: ["Illustration with real answers from the Innkeeper sample: the topic the model read and its chance"],
+      stack: ["C#", "Unity", "Logistic regression", "NLP", ".NET 8", "GitHub Actions"],
+    },
+    lume: {
+      tipo: "Personal project", contexto: "Open playtest of Lume, the AI in a psychological horror game I'm making in Unity. The code is MIT; her lines, face and character are reserved.",
+      resumo: "A page to chat with Lume, the AI from my game, and find out what she doesn't understand yet.",
+      problema: "Whoever writes the training phrases can't guess how other people type. Before putting Lume in the game, I needed real people talking to her and saying when an answer made no sense.",
+      descricao: "People chat with Lume in Portuguese or English and mark whether each answer made sense. A custom model, trained from scratch, finds the topic of the message in about a millisecond, and Lume answers with hand-written lines, with no LLM. E-mails and long numbers are erased before anything is saved, and a message can only be published if the person agreed.",
+      destaques: ["Its own language model, in a single Python or C# file, free to use in other games and bots", "Lume remembers the conversation, changes expression and asks when she isn't sure", "No sign-up: names and network addresses are not stored", "If someone seems to be in crisis, she drops the character and shows where to find help"],
+      aprendizados: ["Collecting conversations with consent and storing as little as possible", "Writing the server with little more than Python's standard library, with per-visitor rate limiting", "Using the answers that made no sense to teach the model again"],
+      legendas: ["Conversation in Portuguese", "The same page in English", "On a phone"],
+    },
     pedidos: {
       tipo: "Team assignment (APS)", contexto: "Assignment for the Distributed Systems Development course (Computer Science, 8th semester).",
       resumo: "Orders API in FastAPI with PostgreSQL and a React interface for customers and admins.",
@@ -132,6 +160,7 @@ Stack: C# · .NET · ASP.NET Core · REST APIs · PostgreSQL · Redis · EF Core
     if (p.contexto) p.contexto = { tipo: t.tipo, texto: t.contexto };
     (p.imagens || []).forEach((im, i) => { if (t.legendas[i]) im.legenda = t.legendas[i]; });
     if (t.equipe) p.equipe = t.equipe;
+    if (t.stack) p.stack = t.stack;
   });
 
   // ---------- interface ----------

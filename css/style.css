@@ -280,6 +280,7 @@ legend { padding: 0 4px; color: var(--a5); font-weight: 700; }
 .dp img, .dp svg { display: block; width: 96px; height: 96px; image-rendering: auto; }
 .dp.eu svg { image-rendering: pixelated; }
 .chat-ops { display: grid; gap: 4px; padding: 6px 8px 0; }
+.chat-ops.muitas { grid-template-columns: 1fr 1fr; }
 .op { text-align: left; padding: 3px 8px; font: 20px/1 var(--txt); background: #fffde8; box-shadow: 0 0 0 2px var(--line); animation: sobe .2s steps(3) both; }
 .op:nth-child(2) { animation-delay: .06s; } .op:nth-child(3) { animation-delay: .12s; } .op:nth-child(4) { animation-delay: .18s; } .op:nth-child(5) { animation-delay: .24s; }
 .op b { display: inline-block; min-width: 18px; margin-right: 6px; text-align: center; background: var(--accent); color: #fff; font-family: var(--ui); font-size: 13px; padding: 1px 0; }
