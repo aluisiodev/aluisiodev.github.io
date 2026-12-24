@@ -87,13 +87,13 @@ Stack: C# · .NET · ASP.NET Core · REST APIs · PostgreSQL · Redis · EF Core
       equipe: ["Aluísio Alves · research and writing", "Enzo Orlandi · embedded system", "Erick Carvalho · architecture and software", "Kayky Crespo · PO and management"],
     },
     doce: {
-      tipo: "Client", contexto: "Site built for Ana Beatriz, a baker, and deployed on Vercel.",
+      tipo: "Client", contexto: "Site built together with David for Ana Beatriz, a baker. Live at doceeafeto.com.",
       resumo: "Bakery showcase where the order ends up ready on WhatsApp.",
       problema: "Orders came in by message and each one needed the same questions: size, flavor, quantity, delivery. The site asks those questions up front and hands over a ready conversation, without changing the way Ana already sells.",
-      descricao: "People browse the menu, build their order (quantity, flavor, customization) and finish by chatting with the baker on WhatsApp, with the message already written. No cart, login or payment: the site presents the work and hands over a ready conversation.",
-      destaques: ["Data-driven menu: each product defines its own questions", "Quantity, single choice, multiple choice and free text fields", "wa.me link built from the modal's choices", "Tests with Vitest and Playwright"],
-      aprendizados: ["Listening to the client and cutting what she didn't need (cart, login, payment)", "Making content editable by a non-programmer: contact and menu in two files", "Shipping and maintaining a site someone uses for work"],
-      legendas: ["Home page", "Menu with category filter", "Building a cake order", "On a phone"],
+      descricao: "People browse the menu, choose size, flavor and quantity, gather everything in the cart and finish on the baker's WhatsApp, with the message already written. Customers don't log in or pay on the site. In her own admin panel, Ana changes products, photos, texts, theme and colors without touching the code, and a copy of each order goes to the bakery's management system.",
+      destaques: ["Data-driven menu: each product defines its own questions", "Quantity, single choice, multiple choice and free text fields", "A cart that becomes a tidy WhatsApp message", "Admin panel with login, and themes for dates like Christmas", "Site, API and D1 database on Cloudflare Workers, with Vitest tests"],
+      aprendizados: ["Listening to the client and cutting what she didn't need (customer login and on-site payment)", "Making content editable by a non-programmer: first in two files, then in an admin panel", "Shipping and maintaining a site someone uses for work"],
+      legendas: ["Home page", "Menu, with the button to build an order", "Building a cake order", "Cart, before sending it on WhatsApp", "On a phone"],
     },
     servicedesk: {
       tipo: "Personal project", contexto: "Open source (MIT). The company and the tickets are fictional. The screenshots show basic mode, which works without an AI key.",

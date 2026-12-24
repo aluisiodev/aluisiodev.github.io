@@ -87,6 +87,7 @@ window.QUARTO = {
 //   aprendizados: o que eu aprendi fazendo
 //   imagens: capturas em img/projetos/ ({ src, legenda }); mockup: true marca imagens de design
 //   equipe: integrantes, quando foi trabalho em grupo
+//   privado: true quando o repositório não é público (o site avisa em vez de dar um link que abre em 404)
 window.PROJETOS = [
   {
     id: "mirav",
@@ -162,31 +163,35 @@ window.PROJETOS = [
     curto: "Doce & Afeto",
     cor: ["#F472B6", "#FB923C"],
     sigla: "D&",
-    contexto: { tipo: "Cliente", texto: "Site feito para a Ana Beatriz, confeiteira, e publicado na Vercel." },
+    contexto: { tipo: "Cliente", texto: "Site feito em dupla com o David para a Ana Beatriz, confeiteira. Está no ar em doceeafeto.com." },
+    equipe: ["Aluísio Alves", "David"],
     resumo: "Vitrine de confeitaria em que a encomenda termina pronta no WhatsApp.",
     problema: "As encomendas chegavam por mensagem e cada uma exigia as mesmas perguntas: tamanho, sabor, quantidade, entrega. O site faz essas perguntas antes e entrega a conversa pronta, sem mudar o jeito como a Ana já vende.",
     descricao:
-      "A pessoa navega pelo cardápio, monta a encomenda (quantidade, sabor, personalização) e finaliza conversando com a confeiteira no WhatsApp, com a mensagem já escrita. Sem carrinho, login nem pagamento: o site apresenta o trabalho e entrega a conversa pronta.",
+      "A pessoa navega pelo cardápio, escolhe tamanho, sabor e quantidade, junta tudo no carrinho e finaliza no WhatsApp da confeiteira, com a mensagem já escrita. O cliente não faz login nem paga no site. Num painel próprio, a Ana muda produtos, fotos, textos, tema e cores sem mexer no código, e uma cópia de cada pedido vai para o sistema de gestão da confeitaria.",
     destaques: [
       "Cardápio guiado por dados: cada produto define suas perguntas",
       "Campos de quantidade, escolha única, múltipla e texto livre",
-      "Link wa.me montado a partir das escolhas do modal",
-      "Testes com Vitest e Playwright",
+      "Carrinho que vira uma mensagem organizada no WhatsApp",
+      "Painel administrativo com login, e temas para datas como o Natal",
+      "Site, API e banco D1 no Cloudflare Workers, com testes em Vitest",
     ],
     aprendizados: [
-      "Ouvir a cliente e cortar o que ela não precisava (carrinho, login, pagamento)",
-      "Deixar o conteúdo editável por quem não programa: contato e cardápio em dois arquivos",
+      "Ouvir a cliente e cortar o que ela não precisava (login do cliente e pagamento no site)",
+      "Deixar o conteúdo editável por quem não programa: primeiro em dois arquivos, depois num painel",
       "Publicar e manter um site que uma pessoa usa para trabalhar",
     ],
     imagens: [
       { src: "img/projetos/doce-home.webp", legenda: "Página inicial" },
-      { src: "img/projetos/doce-produtos.webp", legenda: "Cardápio com filtro por categoria" },
+      { src: "img/projetos/doce-produtos.webp", legenda: "Cardápio, com o botão de montar o pedido" },
       { src: "img/projetos/doce-modal.webp", legenda: "Montando a encomenda de um bolo" },
+      { src: "img/projetos/doce-carrinho.webp", legenda: "Carrinho, antes de enviar pelo WhatsApp" },
       { src: "img/projetos/doce-mobile.webp", legenda: "No celular", celular: true },
     ],
-    stack: ["React", "Vite", "TypeScript", "Tailwind", "shadcn/ui", "Vitest", "Playwright", "Vercel"],
+    stack: ["React", "Vite", "TypeScript", "Tailwind", "shadcn/ui", "Cloudflare Workers", "D1", "Vitest"],
     repo: "https://github.com/aluisiodev/doce-e-afeto",
-    demo: "https://doce-e-afeto.vercel.app/",
+    privado: true,
+    demo: "https://doceeafeto.com/",
   },
   {
     id: "servicedesk",
