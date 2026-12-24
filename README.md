@@ -29,6 +29,7 @@ Built with only HTML, CSS and JavaScript, no build step. The 360° room uses thr
 
 Everything is in [`js/data.js`](js/data.js): profile, contacts, skills, certifications, projects and the room's clickable points.
 Project screenshots live in `img/projetos/` (WebP, 960 px wide) and go in each project's `imagens` field.
+Set `privado: true` on a project whose repository isn't public: DogHub then says so instead of linking to a 404.
 The English version of the projects is in [`js/i18n.js`](js/i18n.js).
 Fields marked `TODO` still need your text.
 

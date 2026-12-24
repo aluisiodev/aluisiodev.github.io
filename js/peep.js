@@ -147,7 +147,7 @@ class Program
         T("## Como funciona", "## How it works"), p.descricao, "", T("## Destaques", "## Highlights"), ...p.destaques.map((d) => `- ${d}`), "",
         ...(p.aprendizados ? [T("## O que aprendi", "## What I learned"), ...p.aprendizados.map((d) => `- ${d}`), ""] : []),
         ...(p.equipe ? [T("## Equipe", "## Team"), p.equipe.join(", "), ""] : []),
-        "## Stack", p.stack.join(" · "), "", `${T("Repositório", "Repository")}: ${p.repo}`, ...(p.demo ? [`${T("Site", "Live site")}: ${p.demo}`] : [])].join("\n");
+        "## Stack", p.stack.join(" · "), "", `${T("Repositório", "Repository")}: ${p.privado ? T("privado", "private") : p.repo}`, ...(p.demo ? [`${T("Site", "Live site")}: ${p.demo}`] : [])].join("\n");
     });
     return files;
   }

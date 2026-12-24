@@ -137,7 +137,7 @@
               <p>${esc(p.descricao)}</p>
               <h3>${T("Destaques", "Highlights")}</h3><ul class="lista">${p.destaques.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
               <h3>Stack</h3><div class="chips">${p.stack.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
-              <div class="row">${real(p.repo, T("Sair da savana: ver código real", "Leave the savanna: see real code"))}${p.demo ? real(p.demo, T("Abrir site", "Open site")) : ""}<button class="btn sec" data-proj="${p.id}">${T("Abrir no Peep Studio", "Open in Peep Studio")}</button></div>
+              <div class="row">${p.privado ? `<p class="muted">🔒 ${T("O código deste projeto é privado.", "This project's code is private.")}</p>` : real(p.repo, T("Sair da savana: ver código real", "Leave the savanna: see real code"))}${p.demo ? real(p.demo, T("Abrir site", "Open site")) : ""}<button class="btn sec" data-proj="${p.id}">${T("Abrir no Peep Studio", "Open in Peep Studio")}</button></div>
             </div>
           </div>
         </div>`;
